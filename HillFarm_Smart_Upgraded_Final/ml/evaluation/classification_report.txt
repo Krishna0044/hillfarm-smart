@@ -1,0 +1,27 @@
+HillFarm Smart - Crop Recommendation Model Evaluation
+Model: Random Forest
+Date: 2026-11-28 01:10:29
+Test Accuracy: 0.9938
+Weighted F1 Score: 0.9937
+5-Fold CV Accuracy: 0.9900 ± 0.0085
+
+Classification Report:
+=================================================================
+              precision    recall  f1-score   support
+
+       apple     1.0000    1.0000    1.0000        16
+       beans     1.0000    1.0000    1.0000        16
+    cardamom     1.0000    1.0000    1.0000        16
+      coffee     1.0000    0.9375    0.9677        16
+      ginger     1.0000    1.0000    1.0000        16
+      millet     1.0000    1.0000    1.0000        16
+      pepper     0.9412    1.0000    0.9697        16
+      potato     1.0000    1.0000    1.0000        16
+         tea     1.0000    1.0000    1.0000        16
+    turmeric     1.0000    1.0000    1.0000        16
+
+    accuracy                         0.9938       160
+   macro avg     0.9941    0.9938    0.9937       160
+weighted avg     0.9941    0.9938    0.9937       160
+
+=================================================================

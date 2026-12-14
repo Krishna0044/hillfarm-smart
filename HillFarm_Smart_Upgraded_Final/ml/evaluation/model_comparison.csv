@@ -1,0 +1,4 @@
+name,test_accuracy,train_accuracy,cv_mean,cv_std,precision,recall,f1_score,overfit_gap
+Random Forest,0.9938,1.0,0.99,0.0085,0.9941,0.9938,0.9937,0.0062
+Decision Tree,0.9875,0.9984,0.9812,0.0088,0.9889,0.9875,0.9875,0.0109
+Gradient Boosting,0.9875,1.0,0.9812,0.0088,0.9889,0.9875,0.9875,0.0125

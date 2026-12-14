@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f3d2a">
+  <meta name="description" content="HillFarm Smart — AI + IoT Precision Agriculture Platform for Hilly & Sloping Terrains">
+  <title>HillFarm Smart — AI + IoT Hill Agriculture Platform</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="frontend/styles/main.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo brand">
+    <div class="logo-icon logo">🌱</div>
+    <div class="logo-text brand-text">
+      <strong>HillFarm <span class="accent">Smart</span></strong>
+      <small>AI AGRICULTURE PLATFORM</small>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label nav-section-label">MAIN</div>
+  <nav id="mainNav">
+    <button class="nav nav-btn active" data-page="overview">
+      <span class="nav-icon">⊞</span>
+      <span>Overview</span>
+    </button>
+    <button class="nav nav-btn" data-page="sensors">
+      <span class="nav-icon">◉</span>
+      <span>Live Monitoring</span>
+      <span class="nav-badge" id="sensorBadge"></span>
+    </button>
+    <button class="nav nav-btn" data-page="weatherForecast">
+      <span class="nav-icon">☁</span>
+      <span>Weather Intelligence</span>
+    </button>
+    <button class="nav nav-btn" data-page="crops">
+      <span class="nav-icon">✿</span>
+      <span>AI Crop Recommendation</span>
+    </button>
+    <button class="nav nav-btn" data-page="disease">
+      <span class="nav-icon">🔬</span>
+      <span>Plant Disease Detection</span>
+    </button>
+    <button class="nav nav-btn" data-page="irrigation">
+      <span class="nav-icon">♧</span>
+      <span>Smart Irrigation</span>
+    </button>
+    <button class="nav nav-btn" data-page="terrain">
+      <span class="nav-icon">⛰</span>
+      <span>Hillside Intelligence</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-section-label nav-section-label">MANAGEMENT &amp; TOOLS</div>
+  <nav>
+    <button class="nav nav-btn" data-page="farms">
+      <span class="nav-icon">🏡</span>
+      <span>Farm Management</span>
+    </button>
+    <button class="nav nav-btn" data-page="analytics">
+      <span class="nav-icon">📊</span>
+      <span>Analytics &amp; Reports</span>
+    </button>
+    <button class="nav nav-btn" data-page="assistant">
+      <span class="nav-icon">🤖</span>
+      <span>HillFarm AI Assistant</span>
+    </button>
+    <button class="nav nav-btn" data-page="notifications">
+      <span class="nav-icon">🔔</span>
+      <span>Notifications</span>
+      <span class="nav-badge" id="notifBadge" style="display:none">0</span>
+    </button>
+    <button class="nav nav-btn" data-page="hardware">
+      <span class="nav-icon">🔧</span>
+      <span>Hardware Config</span>
+    </button>
+    <button class="nav nav-btn" data-page="settings">
+      <span class="nav-icon">⚙</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-status connection-status" id="backendStatus">
+      <span class="status-dot" id="backendDot"></span>
+      <div>
+        <strong id="backendStatusText">Checking API...</strong>
+        <small id="sidebarFarmTag">Coorg South Block</small>
+      </div>
+    </div>
+    <div style="font-size:9px; color:var(--subtle); text-align:center; margin-top:8px;">HillFarm Smart v2.0 · Production</div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT WRAPPER -->
+<main>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="menu-btn menu iconbtn" id="menu" aria-label="Toggle navigation">☰</button>
+    <div class="breadcrumb crumb">
+      <span style="font-size:14px; margin-right:4px;">🌱</span> HillFarm Smart <span>/</span> <b id="crumb">Overview</b>
+    </div>
+
+    <div class="topbar-actions topright">
+      <div class="pill" id="activeFarmPill">
+        <i></i><span id="topFarmName">Main Estate - Coorg</span>
+      </div>
+
+      <div class="lang-picker language-picker">
+        🌐
+        <select id="langSelect" aria-label="Language selection">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+
+      <button class="icon-btn iconbtn" id="topNotifBtn" data-goto="notifications" title="Notifications">
+        🔔
+        <span class="notif-badge" id="topNotifBadge">0</span>
+      </button>
+
+      <button class="icon-btn iconbtn theme-btn" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ALERT BANNER -->
+  <div id="alertBanner" class="alert-banner info" style="display:none">
+    <span id="alertBannerText">System operational</span>
+    <button id="alertDismiss" class="alert-dismiss" aria-label="Dismiss alert">✕</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 1: OVERVIEW
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page active" id="page-overview">
+    <div class="hero">
+      <div class="hero-copy" style="position:relative; z-index:2; max-width:540px;">
+        <div class="hero-eyebrow eyebrow">PRECISION HIGHLAND AGRICULTURE · PHASE 2</div>
+        <h1>Grow smarter.<br><em>Protect every slope.</em></h1>
+        <p>Real-time telemetry, Open-Meteo mountain weather intelligence, and slope-aware AI recommendations designed specifically for highland terrain.</p>
+        <div class="hero-actions actions">
+          <button class="btn btn-hero-white white" data-goto="sensors">Explore IoT Sensors →</button>
+          <div class="hero-live-pill live"><i></i><span>Telemetry &amp; ML Ready</span></div>
+        </div>
+      </div>
+      <div class="hero-landscape landscape" aria-hidden="true">
+        <div class="hero-sun sun"></div>
+        <div class="hill1 peak p1"></div>
+        <div class="hill2 peak p2"></div>
+        <div class="hill3 peak p3"></div>
+      </div>
+    </div>
+
+    <!-- Section Head & Field Location -->
+    <div class="card-head sectionhead" style="margin-top:20px;">
+      <div>
+        <small style="font-size:10px; font-weight:800; letter-spacing:1.4px; color:var(--leaf); text-transform:uppercase;">FIELD SNAPSHOT</small>
+        <h2 style="font-size:20px; font-weight:800; color:var(--ink); margin-top:4px;">Today at a glance</h2>
+      </div>
+      <div class="location" style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:14px;">📍</span>
+        <input id="location" value="Coorg, Karnataka" title="Field location coordinates or name" aria-label="Field location">
+        <button class="btn btn-secondary btn-sm" id="refreshWeather" type="button">Update weather</button>
+      </div>
+    </div>
+
+    <!-- 4 Key Metric Cards -->
+    <div class="metrics-grid metrics">
+      <!-- Soil Moisture -->
+      <article class="metric-card metric card">
+        <div class="metric-label metrichead">
+          <span>Soil moisture</span>
+          <div class="metric-icon green-icon mi green">◉</div>
+        </div>
+        <div class="metric-value number">
+          <strong id="mMoisture">61%</strong>
+          <span>vol</span>
+          <span class="metric-state state-good" id="mMoistureState">Moderate</span>
+        </div>
+        <div class="metric-bar track">
+          <div class="metric-bar-fill bar-green" id="moistureBar" style="width:61%"></div>
+        </div>
+        <small class="metric-source source" id="moistureSource">SIMULATED</small>
+      </article>
+
+      <!-- Air Temperature -->
+      <article class="metric-card metric card">
+        <div class="metric-label metrichead">
+          <span>Air temperature</span>
+          <div class="metric-icon amber-icon mi amber">♨</div>
+        </div>
+        <div class="metric-value number">
+          <strong id="mTemp">24°</strong>
+          <span>C</span>
+          <span class="metric-state state-good" id="mTempState">Comfortable</span>
+        </div>
+        <div class="metric-bar track amber">
+          <div class="metric-bar-fill bar-amber" style="width:60%"></div>
+        </div>
+        <small class="metric-source source" id="tempSource">Live Mountain Weather</small>
+      </article>
+
+      <!-- Relative Humidity -->
+      <article class="metric-card metric card">
+        <div class="metric-label metrichead">
+          <span>Relative humidity</span>
+          <div class="metric-icon blue-icon mi blue">☁</div>
+        </div>
+        <div class="metric-value number">
+          <strong id="mHumidity">80%</strong>
+          <span>RH</span>
+          <span class="metric-state state-info" id="mHumidityState">High</span>
+        </div>
+        <div class="metric-bar track blue">
+          <div class="metric-bar-fill bar-blue" id="humidityBar" style="width:80%"></div>
+        </div>
+        <small class="metric-source source">Ambient Microclimate</small>
+      </article>
+
+      <!-- Rain Forecast -->
+      <article class="metric-card metric card">
+        <div class="metric-label metrichead">
+          <span>Rain forecast (24h)</span>
+          <div class="metric-icon violet-icon mi violet">☂</div>
+        </div>
+        <div class="metric-value number">
+          <strong id="mRain">65 mm</strong>
+          <span class="metric-state state-info" id="mRainState">Rain watch</span>
+        </div>
+        <div class="metric-bar track">
+          <div class="metric-bar-fill bar-violet" style="width:75%"></div>
+        </div>
+        <small class="metric-source source" id="rainSource">Open-Meteo High-Res API</small>
+      </article>
+    </div>
+
+    <!-- 2-Column: Recent Trends & Recommendation -->
+    <div class="grid-55-45 columns">
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Recent sensor pattern</h3>
+            <p>Simulated 24-hour moisture and humidity profile</p>
+          </div>
+          <span class="badge badge-green tag">24h History</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" height="180"></canvas>
+        </div>
+        <div class="legend" style="display:flex; gap:16px; font-size:11px; color:var(--muted); margin-top:8px;">
+          <span><b style="color:var(--leaf)">—</b> Soil moisture</span>
+          <span><b style="color:var(--blue)">┄</b> Humidity</span>
+          <small style="margin-left:auto;">Values updated in real-time</small>
+        </div>
+      </article>
+
+      <article class="card panel advice">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Smart recommendation</h3>
+            <p>Based on current hillside inputs</p>
+          </div>
+          <b style="color:var(--leaf); font-size:20px;">✓</b>
+        </div>
+        <div class="advice-icon" id="adviceIcon">🌱</div>
+        <h3 id="adviceTitle" style="font-size:16px; font-weight:800; color:var(--ink);">Check soil before watering</h3>
+        <p id="adviceText" style="font-size:12px; color:var(--muted); line-height:1.65; margin:8px 0 16px;">
+          Soil moisture is currently moderate (61%) and rain is expected (65 mm). Delay automated drip watering until rain passes to prevent hillside erosion.
+        </p>
+        <button class="btn btn-outline btn-sm" data-goto="irrigation">View irrigation planner →</button>
+      </article>
+    </div>
+
+    <!-- Bottom 2-Column: Hillside Watchlist & Quick Navigation -->
+    <div class="grid-2 columns bottom" style="margin-top:16px;">
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Hillside watchlist</h3>
+            <p>Essential checks for sloping terrain</p>
+          </div>
+          <span class="badge badge-amber tag ambertag">SLOPE PRIORITY</span>
+        </div>
+        <div class="watch">
+          <b>💧</b>
+          <div>
+            <strong>Runoff and drainage channels</strong>
+            <small>Inspect contour trenches and terrace spillways before heavy rain.</small>
+          </div>
+          <span>Active check</span>
+        </div>
+        <div class="watch">
+          <b>🌿</b>
+          <div>
+            <strong>Mulch and soil cover</strong>
+            <small>Keep bare ground covered with straw or nitrogen-fixing legume mulch.</small>
+          </div>
+          <span>Guarded</span>
+        </div>
+        <div class="watch">
+          <b>🌧</b>
+          <div>
+            <strong>Rainfall forecast shifts</strong>
+            <small>Auto-pauses irrigation when rain is expected within 24 hours.</small>
+          </div>
+          <span>Monitored</span>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Quick actions</h3>
+            <p>Speed dial for essential farm tools</p>
+          </div>
+        </div>
+        <button class="quick-card quick" data-goto="disease">
+          <div class="quick-card-icon">🔬</div>
+          <div style="flex:1">
+            <strong>Plant Disease Detection</strong>
+            <small>Photograph leaf samples for instant pathology diagnosis</small>
+          </div>
+          <span class="quick-card-arrow">→</span>
+        </button>
+        <button class="quick-card quick" data-goto="crops">
+          <div class="quick-card-icon">✿</div>
+          <div style="flex:1">
+            <strong>AI Crop Suitability</strong>
+            <small>Calculate optimal highland crops by slope and pH</small>
+          </div>
+          <span class="quick-card-arrow">→</span>
+        </button>
+        <button class="quick-card quick" data-goto="assistant">
+          <div class="quick-card-icon">🤖</div>
+          <div style="flex:1">
+            <strong>AI Farming Assistant</strong>
+            <small>Ask agronomic questions about hill terraces and spices</small>
+          </div>
+          <span class="quick-card-arrow">→</span>
+        </button>
+        <button class="quick-card quick" data-goto="analytics">
+          <div class="quick-card-icon">📊</div>
+          <div style="flex:1">
+            <strong>Telemetry Analytics</strong>
+            <small>Inspect 7-day soil moisture and rain retention curves</small>
+          </div>
+          <span class="quick-card-arrow">→</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 2: SENSORS & SIMULATOR
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-sensors">
+    <div class="page-intro intro">
+      <small>TELEMETRY MODULE 01</small>
+      <h1>Live IoT Monitoring &amp; Sensor Simulator</h1>
+      <p>Configure virtual readings or stream real-time sensor packets from ESP32 microcontroller hardware over Web Serial USB or local WiFi UDP.</p>
+    </div>
+
+    <!-- Hardware Interface Card -->
+    <article class="card hw-panel hardware-card">
+      <div class="card-head panelhead">
+        <div>
+          <span class="badge badge-amber tag" id="hwStatusTag">SIMULATION MODE</span>
+          <h3 style="margin-top:6px;">ESP32 Microcontroller Interface</h3>
+          <p>Connect physical hardware via Web Serial API (Chrome/Edge) or local WiFi</p>
+        </div>
+      </div>
+      <div class="hw-controls" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:12px;">
+        <div class="hw-buttons" style="display:flex; gap:8px;">
+          <select id="hwBaudRate" class="form-select" style="width:120px;" aria-label="Baud rate">
+            <option value="115200">115200 baud</option>
+            <option value="9600">9600 baud</option>
+            <option value="57600">57600 baud</option>
+          </select>
+          <button class="btn btn-primary" id="btnConnectSerial">🔌 Connect USB Serial</button>
+          <button class="btn btn-outline" id="btnDisconnectSerial" style="display:none">Disconnect</button>
+          <button class="btn btn-secondary" id="btnToggleSimMode">Sim Mode</button>
+        </div>
+        <div class="hw-wifi" style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="espIpInput" class="form-input" placeholder="ESP32 IP e.g. 192.168.1.100" style="width:200px;" aria-label="ESP32 IP address">
+          <button class="btn btn-secondary" id="btnConnectWifi">Connect WiFi</button>
+        </div>
+      </div>
+      <div class="hw-log" id="hwStreamLog">System ready. Waiting for serial data stream or simulator inputs...</div>
+    </article>
+
+    <div class="notice">
+      ⓘ
+      <div>
+        <b>Real-time synchronization</b>
+        <p>Adjusting the virtual field inputs below immediately updates the recommendation rules, crop suitability index, and irrigation state machine.</p>
+      </div>
+    </div>
+
+    <div class="grid-55-45 sensor-layout">
+      <!-- Controls Column -->
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Virtual field inputs</h3>
+            <p>Modify environmental variables</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="random">Generate sample</button>
+        </div>
+
+        <!-- Soil Moisture Slider -->
+        <div class="form-group field">
+          <label class="form-label" for="soil">Soil moisture level</label>
+          <output id="soilOut" class="range-output">61%</output>
+        </div>
+        <div class="range-wrap">
+          <input id="soil" type="range" min="5" max="95" value="61" aria-label="Soil moisture slider">
+          <div class="range-labels ends">
+            <span>Dry · 5%</span>
+            <span>Target · 50%</span>
+            <span>Saturated · 95%</span>
+          </div>
+        </div>
+
+        <!-- Temperature Slider -->
+        <div class="form-group field" style="margin-top:16px;">
+          <label class="form-label" for="temp">Air temperature</label>
+          <output id="tempOut" class="range-output">24°C</output>
+        </div>
+        <div class="range-wrap">
+          <input id="temp" class="amberrange amber" type="range" min="5" max="42" value="24" aria-label="Air temperature slider">
+          <div class="range-labels ends">
+            <span>Cool · 5°C</span>
+            <span>Moderate · 24°C</span>
+            <span>Warm · 42°C</span>
+          </div>
+        </div>
+
+        <!-- Humidity Slider -->
+        <div class="form-group field" style="margin-top:16px;">
+          <label class="form-label" for="humidity">Relative humidity</label>
+          <output id="humidityOut" class="range-output">80%</output>
+        </div>
+        <div class="range-wrap">
+          <input id="humidity" class="bluerange blue" type="range" min="20" max="98" value="80" aria-label="Relative humidity slider">
+          <div class="range-labels ends">
+            <span>Low · 20%</span>
+            <span>Optimal · 65%</span>
+            <span>Saturated · 98%</span>
+          </div>
+        </div>
+
+        <!-- Rain Forecast Slider -->
+        <div class="form-group field" style="margin-top:16px;">
+          <label class="form-label" for="rain">Expected rainfall (next 24h)</label>
+          <output id="rainOut" class="range-output">65 mm</output>
+        </div>
+        <div class="range-wrap">
+          <input id="rain" class="bluerange blue" type="range" min="0" max="120" value="65" aria-label="Expected rainfall slider">
+          <div class="range-labels ends">
+            <span>0 mm · Dry</span>
+            <span>25 mm · Moderate</span>
+            <span>120 mm · Torrential</span>
+          </div>
+        </div>
+
+        <!-- Rain Detected Select -->
+        <div class="form-group field block" style="margin-top:16px;">
+          <label class="form-label" for="rainDetected">Rain detected by field optical sensor?</label>
+          <select id="rainDetected" class="form-select">
+            <option value="no" selected>No rain detected currently</option>
+            <option value="yes">Rain detected in field (Active showers)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button id="apply" class="btn btn-primary" style="flex:1;">Apply readings</button>
+          <button id="reset" class="btn btn-secondary">Reset defaults</button>
+        </div>
+      </article>
+
+      <!-- Displays Column -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <article class="card panel centered">
+          <div class="card-head panelhead">
+            <div>
+              <h3>Moisture saturation gauge</h3>
+              <p>Volumetric water content</p>
+            </div>
+          </div>
+          <div class="gauge-wrap gauge" id="gauge" style="--val:61%; --value:61%;">
+            <div class="gauge-inner">
+              <strong id="gaugeValue">61%</strong>
+              <small id="gaugeLabel">Moderate</small>
+            </div>
+          </div>
+          <p class="fine" style="font-size:11px; color:var(--muted); line-height:1.6;">
+            Hilly slopes promote rapid sub-surface lateral drainage. Saturated levels (>70%) combined with high slope angles elevate erosion vulnerability.
+          </p>
+        </article>
+
+        <article class="card panel">
+          <div class="card-head panelhead">
+            <div>
+              <h3>Live sensor telemetry status</h3>
+              <p>Microcontroller channel summary</p>
+            </div>
+          </div>
+          <div id="sensorStates" class="stack"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 3: WEATHER INTELLIGENCE
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-weatherForecast">
+    <div class="page-intro intro">
+      <small>METEOROLOGY MODULE 02</small>
+      <h1>Weather Intelligence &amp; Multi-Location Forecast</h1>
+      <p>High-resolution mountain weather models via Open-Meteo API. Tailored microclimate forecasts for Coorg, Ooty, Shimla, Darjeeling, and custom hill regions.</p>
+    </div>
+
+    <!-- Weather Toolbar & Custom Search -->
+    <article class="card panel weather-toolbar" style="margin-bottom:16px;">
+      <div class="weather-toolbar-info">
+        <b>Select Hill Agricultural Region</b>
+        <p>Real-time telemetry and 5-day daily rain outlook</p>
+      </div>
+      <div class="weather-controls" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+        <label>
+          Preset Hill Station
+          <select id="hillLocationSelect" class="form-select">
+            <option value="all">All Hill Locations (Overview Grid)</option>
+            <option value="coorg" selected>Coorg / Kodagu (Western Ghats) — 1,120m</option>
+            <option value="ooty">Ooty / Nilgiris (Tamil Nadu) — 2,240m</option>
+            <option value="shimla">Shimla (Himachal Pradesh) — 2,276m</option>
+            <option value="darjeeling">Darjeeling (West Bengal) — 2,042m</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="refreshHillWeather">↻ Refresh Forecast</button>
+      </div>
+    </article>
+
+    <!-- Custom Search Form -->
+    <article class="card panel weather-custom" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <b>Search Any Custom Hill Location</b>
+        <p>Enter any town, hill district, or coordinates to fetch live weather</p>
+      </div>
+      <form id="customWeatherForm" class="custom-weather-form" style="display:flex; gap:8px;">
+        <input type="text" id="customWeatherLocation" class="form-input" placeholder="e.g. Munnar, Wayanad, Kodaikanal" style="width:240px;" aria-label="Search hill location">
+        <button type="submit" class="btn btn-secondary" id="searchCustomWeather">Search</button>
+      </form>
+    </article>
+
+    <div id="hillWeatherStatus" style="font-size:11px; color:var(--muted); margin-bottom:12px;"></div>
+    <div id="hillWeatherGrid" class="hill-weather-grid"></div>
+    <div id="weatherUpdated" style="font-size:10px; color:var(--subtle); text-align:right; margin-top:14px;"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 4: AI CROP RECOMMENDATION
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-crops">
+    <div class="page-intro intro">
+      <small>AGRONOMY MODULE 03</small>
+      <h1>AI Crop Suitability &amp; Prediction</h1>
+      <p>Multi-parameter agro-ecological matching for sloping highland farms. Combines soil pH, slope angle, altitude, and Random Forest machine learning.</p>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <span id="seasonBadge" class="season-badge">🌿 Current Season: Kharif (Monsoon)</span>
+    </div>
+
+    <div class="crop-layout grid-sidebar" style="display:grid; grid-template-columns:320px 1fr; gap:16px;">
+      <!-- Parameter Form -->
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Farm profile</h3>
+            <p>Highland parameters</p>
+          </div>
+        </div>
+
+        <label class="form-label field block">
+          Region / Climate Zone
+          <select id="region" class="form-select">
+            <option value="tropical" selected>Warm, humid hills (Western Ghats)</option>
+            <option value="cool">Cool / temperate hills (Himalayas)</option>
+            <option value="dry">Cooler, relatively dry hills (Eastern Ghats)</option>
+          </select>
+        </label>
+
+        <label class="form-label field block" style="margin-top:12px;">
+          Soil Type (Dataset Classes)
+          <select id="soilType" class="form-select">
+            <option value="Loamy" selected>Loamy (Balanced Organic Matter)</option>
+            <option value="Sandy Loam">Sandy Loam (Porous / Tuber-friendly)</option>
+            <option value="Clay Loam">Clay Loam (Moisture-retentive)</option>
+            <option value="Forest Loam">Forest Loam (Humus-rich Shade)</option>
+            <option value="Laterite">Red Laterite (Iron-rich Highland)</option>
+            <option value="Loamy Acidic">Loamy Acidic (Tea Zone pH &lt;5.5)</option>
+            <option value="Sandy">Sandy / Coarse (High Drainage)</option>
+          </select>
+        </label>
+
+        <!-- Soil Camera Button -->
+        <div style="margin:6px 0 14px;">
+          <button type="button" class="btn btn-secondary btn-xs cam-btn" id="openSoilCamera">📷 Detect Soil with Camera</button>
+        </div>
+
+        <!-- Soil pH Slider -->
+        <div class="field" style="display:flex; justify-content:space-between; margin-top:10px;">
+          <label class="form-label" for="ph">Soil pH</label>
+          <output id="phOut" class="range-output">6.0</output>
+        </div>
+        <input id="ph" type="range" min="3.5" max="9.0" step="0.1" value="6.0" aria-label="Soil pH slider">
+
+        <label class="form-label field block" style="margin-top:14px;">
+          Annual Rainfall Band
+          <select id="annualRain" class="form-select">
+            <option value="high" selected>Above 1,500 mm (Highland Rainforest)</option>
+            <option value="medium">750–1,500 mm (Moderate)</option>
+            <option value="low">Below 750 mm (Rainshadow)</option>
+          </select>
+        </label>
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label" for="annualRainMm">Annual Rainfall (mm/year)</label>
+          <input type="number" id="annualRainMm" class="form-input" value="1800" min="100" max="5000" step="50">
+        </div>
+
+        <label class="form-label field block" style="margin-top:12px;">
+          Slope Profile
+          <select id="cropSlope" class="form-select">
+            <option value="gentle">Gentle Slope (0°–10°)</option>
+            <option value="moderate" selected>Moderate Slope (10°–25°)</option>
+            <option value="steep">Steep Slope (>25°)</option>
+          </select>
+        </label>
+
+        <!-- Slope Angle Slider & Camera -->
+        <div class="slope-header-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <label class="form-label" for="cropAngle" style="margin:0;">Slope Angle <output id="cropAngleOut" class="range-output">15°</output></label>
+          <button type="button" class="btn btn-secondary btn-xs cam-btn" id="openCropSlopeCamera">📐 Inclinometer Cam</button>
+        </div>
+        <input id="cropAngle" type="range" min="0" max="60" step="1" value="15" aria-label="Crop field slope angle in degrees">
+        <div class="range-labels ends">
+          <span>0° · Flat</span>
+          <span>60° · Very steep</span>
+        </div>
+
+        <!-- N-P-K Soil Nutrient Sliders -->
+        <div style="border-top:1px solid var(--line); margin-top:16px; padding-top:12px;">
+          <small style="font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; display:block; margin-bottom:10px;">ML Soil Macronutrients (NPK)</small>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div>
+              <label style="font-size:10px; font-weight:700; color:var(--muted);">N: <output id="cropNOut">90</output></label>
+              <input type="range" id="cropN" min="0" max="180" value="90" style="height:4px;" aria-label="Nitrogen slider">
+            </div>
+            <div>
+              <label style="font-size:10px; font-weight:700; color:var(--muted);">P: <output id="cropPOut">42</output></label>
+              <input type="range" id="cropP" min="0" max="150" value="42" style="height:4px;" aria-label="Phosphorus slider">
+            </div>
+            <div>
+              <label style="font-size:10px; font-weight:700; color:var(--muted);">K: <output id="cropKOut">43</output></label>
+              <input type="range" id="cropK" min="0" max="220" value="43" style="height:4px;" aria-label="Potassium slider">
+            </div>
+          </div>
+        </div>
+
+        <button id="btnMlPredict" class="btn btn-primary btn-full" style="margin-top:16px;">🤖 Run ML Crop Prediction (Top 5)</button>
+        <button id="recommend" class="btn btn-secondary btn-full" style="margin-top:8px;">📋 Local Rule-Based Shortlist</button>
+      </article>
+
+      <!-- Results Column -->
+      <div>
+        <div id="cropValidationWarnings" style="margin-bottom:12px;"></div>
+
+        <div class="card-head resulthead" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:16px; font-weight:800;">Top Recommended Crops</h3>
+            <p id="cropSub" style="font-size:11px; color:var(--muted);">Trained Scikit-learn Random Forest predictions &amp; compatibility</p>
+          </div>
+          <span class="badge badge-green tag" id="cropCount">Ready</span>
+        </div>
+
+        <div id="cropResults" class="crop-results"></div>
+
+        <!-- Live Data Match -->
+        <div id="liveDataMatch"></div>
+
+        <!-- Dynamic ML Model Analytics & Feature Importance -->
+        <article class="card panel" id="mlAnalyticsCard" style="margin-top:16px;">
+          <div class="card-head panelhead">
+            <div>
+              <small style="font-size:9px; font-weight:800; color:var(--leaf); text-transform:uppercase; letter-spacing:1px;">VERIFIED ML MODEL METRICS</small>
+              <h4 id="mlModelTitle" style="font-size:14px; font-weight:800; margin-top:2px;">Loading trained model metadata...</h4>
+              <p id="mlModelSubtitle" style="font-size:11px; color:var(--muted); margin-top:2px;">Fetching evaluation metrics from backend...</p>
+            </div>
+            <div style="text-align:right;">
+              <strong id="mlModelAcc" style="font-size:24px; font-weight:800; color:var(--forest);">—</strong>
+              <small style="display:block; font-size:9px; color:var(--muted);">TEST ACCURACY</small>
+            </div>
+          </div>
+          <div id="mlComparisonTableWrap" style="margin-top:12px; font-size:11px;"></div>
+          <div id="mlFeatureImportanceWrap" style="margin-top:14px;"></div>
+          <div id="mlCropHistoryWrap" style="margin-top:14px;"></div>
+        </article>
+
+        <div class="notice" style="margin-top:14px;">
+          ⓘ
+          <div>
+            <b>Local confirmation notice</b>
+            <p>Agronomic crop performance depends on microclimate, frost exposure, soil drainage, market access, and root aeration. Always verify with local KVK agricultural officers before commercial planting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 5: PLANT DISEASE DETECTION
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-disease">
+    <div class="page-intro intro">
+      <small>COMPUTER VISION MODULE 04</small>
+      <h1>Plant Disease Detection &amp; Leaf Pathology</h1>
+      <p>Upload or capture leaf photographs for plant health inspection, prevention guidance, and scan logging.</p>
+    </div>
+
+    <div class="notice" id="diseaseModelBanner" style="background:var(--amber-bg); border-color:#f0cf91; color:#8a5600;">
+      ⚠
+      <div>
+        <b>Model Training Pending (Demo Color-Heuristic Mode)</b>
+        <p>The CNN inference pipeline and scan history database are integrated, but no labeled plant-disease dataset (e.g., PlantVillage) is included for training yet. Current results use RGB color heuristics for demonstration only — never treat demo output as clinical diagnosis.</p>
+      </div>
+    </div>
+
+    <!-- Upload & Camera Card -->
+    <article class="card panel">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Upload or photograph plant leaf</h3>
+          <p>AI computer vision analyzes lesions, discoloration, and fungal pustules</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnDiseaseCam">📷 Capture with Camera</button>
+      </div>
+
+      <div class="upload-zone" id="diseaseDropZone">
+        <div class="upload-zone-icon">🍃</div>
+        <p><strong>Click to upload leaf photo</strong> or drag and drop image file here</p>
+        <small>Supports JPG, PNG, WEBP high-resolution photos (underside of leaf recommended)</small>
+        <input type="file" id="diseaseFileInput" accept="image/*" style="display:none" aria-label="Upload leaf image">
+      </div>
+
+      <!-- Preview Container -->
+      <div id="diseasePreviewWrap" style="display:none; text-align:center; margin-top:18px;">
+        <img id="diseaseImgPreview" alt="Leaf sample preview" style="max-height:260px; max-width:100%; border-radius:12px; border:2px solid var(--line); box-shadow:var(--shadow-sm); display:inline-block;">
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px;">
+          <button id="btnRunDiseaseAnalysis" class="btn btn-primary btn-leaf">⚡ Analyze Plant Health</button>
+          <button id="btnResetDisease" class="btn btn-secondary">✕ Clear Image</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Diagnosis Result Card -->
+    <article class="card panel disease-result" id="diseaseResultCard" style="display:none; margin-top:18px; border:2px solid var(--leaf);">
+      <div class="disease-result-header" style="background:linear-gradient(135deg, var(--white), var(--mint2)); border-bottom:1px solid var(--line);">
+        <div class="disease-result-icon" id="diseaseEmoji">🍂</div>
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="disease-name" id="diseaseName">Late Blight</div>
+            <span class="badge badge-red" id="diseaseSevBadge">CRITICAL</span>
+          </div>
+          <div class="disease-confidence" id="diseasePathogen" style="font-family:Georgia,serif; font-style:italic;">Phytophthora infestans</div>
+          <div style="margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;">
+              <span>Diagnostic Confidence</span>
+              <strong id="diseaseConfScore">93.4% Confidence</strong>
+            </div>
+            <div class="confidence-bar">
+              <div class="confidence-bar-fill" id="diseaseConfBar" style="width:93.4%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disease-info-grid">
+        <div class="disease-info-card">
+          <h4>SYMPTOMS IDENTIFIED</h4>
+          <p id="diseaseSymptoms">Water-soaked irregular pale green/brown lesions visible across leaf surface with white fungal down on undersides.</p>
+        </div>
+        <div class="disease-info-card">
+          <h4>RECOMMENDED ORGANIC TREATMENT</h4>
+          <p id="diseaseTreatment">Apply bio-fungicide Bacillus subtilis or Trichoderma viride. In severe field blight, apply Copper Oxychloride (0.3%).</p>
+        </div>
+        <div class="disease-info-card" style="grid-column:1/-1;">
+          <h4>SLOPE &amp; RAIN-RESISTANT PREVENTION PROTOCOL</h4>
+          <p id="diseasePrevention">Ensure terrace drainage channels prevent pooling. Prune shade trees to increase sun penetration and decrease leaf moisture duration below 4 hours.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Scan History Table -->
+    <article class="card panel" style="margin-top:18px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Recent disease scan logs</h3>
+          <p>Audit trail of field leaf pathology inspections</p>
+        </div>
+      </div>
+      <div class="tablewrap table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Crop Species</th>
+              <th>Condition Detected</th>
+              <th>Severity</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="diseaseHistoryRows"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 6: SMART IRRIGATION
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-irrigation">
+    <div class="page-intro intro">
+      <small>IRRIGATION MODULE 05</small>
+      <h1>Smart Slope-Aware Irrigation Planner</h1>
+      <p>Rule-based decision support that factors in sub-surface runoff, slope angle, and rain forecasts to prevent hillside erosion and water wastage.</p>
+    </div>
+
+    <!-- FEATURE 2: Irrigation State Panel -->
+    <div id="irrigationStatePanel"></div>
+
+    <article class="panel irrigation irrigation-hero card">
+      <div>
+        <span class="badge badge-green tag">DECISION SUPPORT</span>
+        <h2 id="irTitle" style="font-size:24px; font-weight:800; margin:12px 0 6px;">Check soil before watering</h2>
+        <p id="irSummary" style="font-size:12px; color:var(--muted); line-height:1.6; max-width:540px;">Current inputs suggest checking the crop root zone before triggering irrigation lines.</p>
+        <div class="irfacts">
+          <span>◉ <b id="irMoisture">61%</b> moisture</span>
+          <span>☂ <b id="irRain">65 mm</b> forecast</span>
+        </div>
+      </div>
+      <div class="water-art">💧<span>↘</span></div>
+    </article>
+
+    <!-- 3-Column Decision Cards -->
+    <div class="grid-3 three" style="margin:16px 0;">
+      <article class="card panel">
+        <b class="circle green">✓</b>
+        <h3>Decision</h3>
+        <h2 id="decision" style="font-size:18px; margin:8px 0 6px;">Check first</h2>
+        <p id="decisionText">Verify root-zone moisture and crop needs before watering.</p>
+      </article>
+
+      <article class="card panel">
+        <b class="circle blue">≈</b>
+        <h3>Water-saving tip</h3>
+        <h2 id="tipTitle" style="font-size:18px; margin:8px 0 6px;">Reduce runoff</h2>
+        <p id="tipText">Use short, controlled watering near roots where appropriate. Avoid water running downhill.</p>
+      </article>
+
+      <article class="card panel">
+        <b class="circle amber">!</b>
+        <h3>Field safety check</h3>
+        <h2 id="safetyTitle" style="font-size:18px; margin:8px 0 6px;">Inspect slope</h2>
+        <p id="safetyText">Look for pooling, erosion channels and blocked drainage before watering.</p>
+      </article>
+    </div>
+
+    <!-- Interactive Pump Control & Safety Interlock Panel -->
+    <article class="card panel" style="margin-bottom:18px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Smart Pump Control &amp; Safety Interlocks</h3>
+          <p>Hardware-gated relay control with crop thresholds, rainfall lock, and max runtime watchdog</p>
+        </div>
+        <span class="badge badge-amber" id="pumpModeBadge">MANUAL / SIMULATION GUARD</span>
+      </div>
+
+      <div class="grid-3" style="margin:14px 0;">
+        <div class="form-group">
+          <label class="form-label" for="irrigationCropSelect">Target Crop Thresholds</label>
+          <select id="irrigationCropSelect" class="form-select">
+            <option value="coffee">Coffee (55–75%)</option>
+            <option value="tea">Tea (60–80%)</option>
+            <option value="cardamom">Cardamom (65–85%)</option>
+            <option value="pepper">Black Pepper (55–75%)</option>
+            <option value="potato">Potato (50–70%)</option>
+            <option value="ginger">Ginger (50–70%)</option>
+            <option value="turmeric">Turmeric (45–70%)</option>
+            <option value="apple">Apple (45–65%)</option>
+            <option value="beans">Beans (35–60%)</option>
+            <option value="millet">Millet (25–55%)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="maxRuntimeInput">Max Runtime Safety Limit (min)</label>
+          <input type="number" id="maxRuntimeInput" class="form-input" value="15" min="1" max="30">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="autoModeToggle">Operation Mode</label>
+          <select id="autoModeToggle" class="form-select">
+            <option value="manual" selected>Manual Mode (Operator Controlled)</option>
+            <option value="auto">Automatic Mode (Requires LIVE Hardware)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="autoConfirmBox" style="display:none; padding:10px 14px; border-radius:9px; background:var(--amber-bg); border:1px solid #ecc680; margin-bottom:12px; font-size:12px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="autoModeConfirm">
+          <span><strong>Explicit Safety Confirmation:</strong> I confirm physical hardware sensors &amp; drainage are verified and authorize automatic pump control (max runtime enforced).</span>
+        </label>
+      </div>
+
+      <div id="irrigationSafetyBanner" style="font-size:11px; color:var(--muted); margin-bottom:14px;"></div>
+
+      <div class="pump-panel" style="padding:18px; border:1px solid var(--line); border-radius:12px; text-align:center;">
+        <button id="btnPumpToggle" class="pump-btn" title="Toggle Pump" aria-label="Toggle irrigation pump">
+          ⭕<br><small style="font-size:10px; font-weight:800;">PUMP OFF</small>
+        </button>
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">
+          Pump Status: <strong id="pumpStatusText" style="color:var(--ink);">IDLE (Safety Standby)</strong>
+        </div>
+        <div style="font-size:11px; color:var(--subtle); margin-top:4px;">
+          Active Duration: <span id="pumpDurationText">00:00</span> · Est. Water: <strong id="waterEstText">0.0 L</strong>
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button id="btnEvaluateIrrigation" class="btn btn-secondary btn-sm">🔍 Evaluate Backend Decision</button>
+          <button id="btnEmergencyShutoff" class="emergency-btn" style="margin-top:0;">🚨 Emergency OFF</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Irrigation History Table -->
+    <article class="card panel" style="margin-bottom:18px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Irrigation History &amp; Water Consumption</h3>
+          <p>Persisted log of pump decisions, durations, and estimated liters applied</p>
+        </div>
+        <span class="badge badge-blue" id="totalWaterUsedBadge">0 L Logged</span>
+      </div>
+      <div class="tablewrap table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Action</th>
+              <th>Mode</th>
+              <th>Moisture</th>
+              <th>Duration</th>
+              <th>Est. Water</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="irrigationHistoryRows">
+            <tr><td colspan="7">No irrigation events logged yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Transparent Rules Table -->
+    <article class="card panel">
+      <div class="card-head panelhead">
+        <div>
+          <h3>How the recommendation is made</h3>
+          <p>Transparent agronomic thresholds — not an unverified black-box model</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div><b>Condition</b><b>System Response</b></div>
+        <div><span>Moisture below 25% and little rain expected</span><strong style="color:var(--forest);">Consider irrigation (Drip line)</strong></div>
+        <div><span>Rain detected or forecast ≥ 10 mm</span><strong class="blue-text" style="color:var(--blue);">Wait and reassess (Rain pause active)</strong></div>
+        <div><span>Moisture 25–60%</span><strong style="color:var(--forest);">Check crop root zone &amp; stage</strong></div>
+        <div><span>Moisture above 60%</span><strong class="amber-text" style="color:var(--amber);">Avoid overwatering (Prevent leaching)</strong></div>
+      </div>
+      <p class="fine" style="font-size:11px; color:var(--muted); margin-top:14px;">
+        Calibrate using crop-specific root depth, soil texture, and hardware flow-meter measurements before automated field deployment.
+      </p>
+    </article>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 7: HILLSIDE & TERRAIN ADVISORY
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-terrain">
+    <div class="page-intro intro">
+      <small>CONSERVATION MODULE 06</small>
+      <h1>Hillside &amp; Terrain Advisory</h1>
+      <p>Practical checks to help manage water velocity, topsoil retention, contour terracing, and field access on sloping highland farms.</p>
+    </div>
+
+    <div class="terrain-hero terrain-hero-card">
+      <div>
+        <span class="badge badge-gray lighttag" style="background:rgba(255,255,255,0.15); color:#fff;">TERRAIN-AWARE GUIDANCE</span>
+        <h2 style="font-size:28px; font-weight:800; margin:14px 0 8px;">Work with the slope,<br>not against it.</h2>
+        <p style="font-size:12px; color:rgba(220,240,228,0.85); max-width:480px;">Use the profile parameters to tailor conservation measures. Slopes require specific terrace layouts to prevent topsoil washaway.</p>
+      </div>
+      <div class="terrain-emoji">⛰️</div>
+    </div>
+
+    <!-- Hillside Profile Form -->
+    <article class="card panel terrain-form" style="margin-top:16px;">
+      <div>
+        <h3>Your hillside profile</h3>
+        <p>Adjust angle and soil cover to refresh guidance</p>
+      </div>
+      <div class="terrain-controls" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+        <label class="form-label field block" style="flex:1; min-width:140px;">
+          Slope Category
+          <select id="slopeProfile" class="form-select">
+            <option value="gentle">Gentle (0°–10°)</option>
+            <option value="moderate" selected>Moderate (10°–25°)</option>
+            <option value="steep">Steep (>25°)</option>
+          </select>
+        </label>
+
+        <div style="flex:1; min-width:160px;">
+          <div class="slope-header-row" style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <label class="form-label" for="terrainAngle" style="margin:0;">Slope Angle <output id="terrainAngleOut">15°</output></label>
+            <button type="button" class="btn btn-secondary btn-xs cam-btn" id="openTerrainSlopeCamera">📐 Camera Inclinometer</button>
+          </div>
+          <input id="terrainAngle" type="range" min="0" max="60" step="1" value="15" aria-label="Hillside slope angle in degrees">
+        </div>
+
+        <label class="form-label field block" style="flex:1; min-width:140px;">
+          Rain Conditions
+          <select id="terrainRain" class="form-select">
+            <option value="normal" selected>Typical highland showers</option>
+            <option value="heavy">Heavy / intense rain expected</option>
+            <option value="dry">Dry spell</option>
+          </select>
+        </label>
+
+        <label class="form-label field block" style="flex:1; min-width:140px;">
+          Soil Cover
+          <select id="soilCover" class="form-select">
+            <option value="good">Good plant / mulch cover</option>
+            <option value="partial" selected>Partial cover</option>
+            <option value="bare">Mostly bare soil</option>
+          </select>
+        </label>
+
+        <button class="btn btn-primary" id="updateTerrain">Update guidance</button>
+      </div>
+    </article>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+      <span class="badge badge-amber" id="erosionRiskBadge">Erosion Risk: Moderate (15° Slope)</span>
+      <span style="font-size:11px; color:var(--muted);" id="terrainMapCoords">Farm Map: 12.4244° N, 75.7382° E</span>
+    </div>
+
+    <div id="guidance" class="guidance guidance-grid" style="margin-top:14px;"></div>
+
+    <!-- Interactive Farm Location Map -->
+    <article class="card panel" style="margin-top:16px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Farm Location &amp; Terrain Map</h3>
+          <p>OpenStreetMap view for active farm coordinates</p>
+        </div>
+        <button class="btn btn-secondary btn-xs" id="btnRefreshTerrainMap">↻ Center Map</button>
+      </div>
+      <div style="margin-top:12px; border-radius:12px; overflow:hidden; border:1px solid var(--line); height:260px; background:var(--paper);">
+        <iframe id="terrainMapFrame" title="Farm Location Map" style="width:100%; height:100%; border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.70%2C12.39%2C75.77%2C12.46&layer=mapnik&marker=12.4244%2C75.7382"></iframe>
+      </div>
+    </article>
+
+    <div class="notice" style="margin-top:14px;">
+      ⚠
+      <div>
+        <b>Geotechnical &amp; Camera Measurement Disclaimer</b>
+        <p>Phone orientation and camera sightline tools estimate surface slope angle only — they do NOT predict landslides or subsurface instability. Slopes exceeding 30°, cracked ground, or terrace spillways require certified geotechnical engineering assessment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 8: FARM MANAGEMENT
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-farms">
+    <div class="page-intro intro">
+      <small>MANAGEMENT MODULE 07</small>
+      <h1>Multi-Plot Farm Management</h1>
+      <p>Configure multiple plots, terraced blocks, and high-altitude microclimates across your agricultural properties.</p>
+    </div>
+
+    <!-- Toolbar -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong style="font-size:15px; color:var(--ink);">Active Holdings</strong>
+        <p style="font-size:11px; color:var(--muted); margin-top:2px;">Switch between plots to load specific telemetry and soil records</p>
+      </div>
+      <button class="btn btn-primary btn-leaf" id="btnOpenAddFarmModal">➕ Register New Farm / Plot</button>
+    </div>
+
+    <!-- Farms Grid -->
+    <div id="farmsGrid" class="grid-auto"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 9: ANALYTICS & REPORTS
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-analytics">
+    <div class="page-intro intro">
+      <small>INTELLIGENCE &amp; REPORTS MODULE 08</small>
+      <h1>Analytics &amp; Reports</h1>
+      <p>Live database telemetry trends, crop prediction distribution, irrigation water consumption, reading history, and CSV / Excel / PDF exports.</p>
+    </div>
+
+    <!-- Period Filter & Export Toolbar -->
+    <article class="card panel" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span style="font-size:11px; font-weight:700; color:var(--muted); margin-right:4px;">Time Window:</span>
+        <button class="btn btn-secondary btn-xs analytics-period-btn" data-days="1">Daily (24h)</button>
+        <button class="btn btn-secondary btn-xs analytics-period-btn active" data-days="7">Weekly (7d)</button>
+        <button class="btn btn-secondary btn-xs analytics-period-btn" data-days="30">Monthly (30d)</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-xs" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-outline btn-xs" id="exportExcelBtn">⬇ Export Excel (.xlsx)</button>
+        <button class="btn btn-primary btn-xs" id="exportPdfBtn">⬇ Export PDF Report</button>
+      </div>
+    </article>
+
+    <!-- Stats Row (Populated from DB) -->
+    <div class="grid-4" style="margin-bottom:18px;">
+      <article class="card analytics-stat">
+        <strong id="statAvgMoisture">—</strong>
+        <span>Avg Moisture</span>
+      </article>
+      <article class="card analytics-stat">
+        <strong id="statTotalRain" style="color:var(--blue);">—</strong>
+        <span>Total Rainfall Logged</span>
+      </article>
+      <article class="card analytics-stat">
+        <strong id="statModelAcc" style="color:var(--forest);">—</strong>
+        <span>ML Model Accuracy</span>
+      </article>
+      <article class="card analytics-stat">
+        <strong id="statWaterEst" style="color:var(--amber);">—</strong>
+        <span>Est. Water Applied</span>
+      </article>
+    </div>
+
+    <!-- Primary Trend Chart -->
+    <article class="card panel" style="margin-bottom:18px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Soil Moisture, Rainfall, Temperature &amp; Humidity Trends</h3>
+          <p id="analyticsTrendSub">Actual stored readings from database / session</p>
+        </div>
+        <span class="badge badge-green" id="analyticsSourceBadge">Database Synced</span>
+      </div>
+      <div style="height:300px; position:relative;">
+        <canvas id="analyticsTrendChart"></canvas>
+      </div>
+    </article>
+
+    <!-- 2-Column: Crop Distribution & Irrigation Chart -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Crop Prediction Distribution</h3>
+            <p>Stored ML crop recommendations</p>
+          </div>
+        </div>
+        <div style="height:240px; position:relative;">
+          <canvas id="cropDistributionChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Irrigation &amp; Water Consumption</h3>
+            <p>Estimated liters applied per logged event</p>
+          </div>
+        </div>
+        <div style="height:240px; position:relative;">
+          <canvas id="irrigationChart"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <!-- Persistent Log Stats & Session History Table (Merged from Reports) -->
+    <div class="grid-3 summary" style="margin-bottom:14px;">
+      <article class="card panel"><small>TOTAL READINGS</small><strong id="historyCount">0</strong></article>
+      <article class="card panel"><small>AVERAGE MOISTURE</small><strong id="avgMoisture">—</strong></article>
+      <article class="card panel"><small>DATA SOURCE</small><strong class="simulated" style="color:var(--forest);">DB + Local Session</strong></article>
+    </div>
+
+    <article class="card panel" style="margin-bottom:14px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Reading History</h3>
+          <p>Merged backend database + local session records</p>
+        </div>
+        <div class="buttons" style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-xs" id="exportMonth">⬇ Month CSV</button>
+          <button class="btn btn-outline btn-xs" id="exportYear">⬇ Year CSV</button>
+          <button class="btn btn-outline btn-xs" id="export">⬇ Session CSV</button>
+          <button class="btn btn-outline btn-xs" id="clear">Clear session</button>
+        </div>
+      </div>
+      <div id="lsStats" style="margin:8px 0; font-size:11px; color:var(--muted);"></div>
+      <div class="tablewrap table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Soil moisture</th>
+              <th>Temperature</th>
+              <th>Humidity</th>
+              <th>Rain forecast</th>
+              <th>Rain detected</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Alert Log Table -->
+    <article class="card panel alert-log">
+      <div class="card-head panelhead">
+        <div>
+          <h3>System Alert Log</h3>
+          <p>Recent telemetry alerts with timestamps</p>
+        </div>
+      </div>
+      <div class="tablewrap table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Type</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody id="alertLogRows">
+            <tr><td colspan="3">No alerts yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 10: HILLFARM AI ASSISTANT
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-assistant">
+    <div class="page-intro intro">
+      <small>INTELLIGENCE MODULE 09</small>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h1>HillFarm AI – Your Intelligent Farming Companion</h1>
+        <span class="badge badge-amber" id="assistantStatusBadge">Checking AI Status...</span>
+      </div>
+      <p>Context-aware assistant connected to your farm location, live weather, soil moisture, crop predictions, and irrigation history.</p>
+    </div>
+
+    <!-- Suggested Question Chips -->
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="Which crop should I grow on my current farm slope and soil?">🌾 Which crop should I grow?</button>
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="Should I irrigate today given my current soil moisture and weather forecast?">💧 Should I irrigate today?</button>
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="Is my soil suitable for growing maize or millet?">🌽 Soil suitable for maize?</button>
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="What should I do if soil moisture is low?">⚠ Low soil moisture steps</button>
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="What farming practices are suitable for my current slope angle?">⛰ Slope farming practices</button>
+      <button class="btn btn-secondary btn-sm assistant-chip" data-query="Why is my plant unhealthy and how do I prevent fungal blight?">🔬 Why is my plant unhealthy?</button>
+    </div>
+
+    <!-- Chat Box -->
+    <div class="chat-wrap">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg">
+          <div class="chat-avatar">🌱</div>
+          <div class="chat-bubble">
+            Hello! I am your <strong>HillFarm Smart Assistant</strong>. I monitor your live IoT telemetry, slope inclinometer, and local weather forecasts to give you tailored highland agronomic advice. How can I help your farm today?
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="chat-typing" id="chatTyping">
+        <span>Assistant is analyzing highland data</span>
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Ask about hillside cultivation, coffee rust, irrigation timing..." aria-label="Ask assistant">
+        <button id="chatSendBtn" class="chat-send-btn" title="Send message" aria-label="Send message">➤</button>
+        <button id="chatClearBtn" class="btn btn-outline btn-sm" title="Clear chat" style="border-radius:20px; font-size:11px;">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 11: NOTIFICATIONS CENTER
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-notifications">
+    <div class="page-intro intro">
+      <small>ALERTS MODULE 10</small>
+      <h1>Notifications &amp; Advisory Center</h1>
+      <p>Real-time system alerts, rainfall threshold breaches, landslide runoff warnings, and automated irrigation records.</p>
+    </div>
+
+    <!-- Toolbar -->
+    <article class="card panel" style="margin-bottom:14px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-secondary btn-xs notif-filter-btn active" data-filter="all">All Alerts</button>
+        <button class="btn btn-secondary btn-xs notif-filter-btn" data-filter="critical">🚨 Critical</button>
+        <button class="btn btn-secondary btn-xs notif-filter-btn" data-filter="warning">⚠️ Warnings</button>
+        <button class="btn btn-secondary btn-xs notif-filter-btn" data-filter="unread">Unread</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-xs" id="btnMarkAllNotifsRead">✓ Mark All as Read</button>
+        <button class="btn btn-outline btn-xs" id="btnClearAllNotifs">🗑 Clear All</button>
+      </div>
+    </article>
+
+    <!-- Notifications List -->
+    <article class="card panel" style="padding:0; overflow:hidden;">
+      <div id="notifsList"></div>
+    </article>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 12: HARDWARE CONFIGURATION
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-hardware">
+    <div class="page-intro intro">
+      <small>IOT ARCHITECTURE MODULE 11</small>
+      <h1>Hardware &amp; Sensor Configuration</h1>
+      <p>ESP32 microcontroller pin mappings, ADC calibration curves, Web Serial terminal diagnostics, and live raw packet monitoring.</p>
+    </div>
+
+    <!-- Hardware Status Summary (Honest Live Connection State) -->
+    <div class="grid-3" style="margin-bottom:16px;">
+      <article class="card panel">
+        <small style="font-size:9px; font-weight:800; color:var(--muted); letter-spacing:.8px; text-transform:uppercase;">MICROCONTROLLER</small>
+        <strong style="display:block; font-size:18px; color:var(--ink); margin-top:6px;">ESP32-WROOM-32</strong>
+        <span class="badge badge-blue" style="margin-top:8px;">Firmware v2.1 (iot/esp32)</span>
+      </article>
+
+      <article class="card panel">
+        <small style="font-size:9px; font-weight:800; color:var(--muted); letter-spacing:.8px; text-transform:uppercase;">CONNECTION STATUS</small>
+        <strong id="hwConnSummary" style="display:block; font-size:18px; color:var(--ink); margin-top:6px;">Not Connected</strong>
+        <span class="badge badge-amber" id="hwConnBadge" style="margin-top:8px;">Simulation / Awaiting ESP32</span>
+      </article>
+
+      <article class="card panel">
+        <small style="font-size:9px; font-weight:800; color:var(--muted); letter-spacing:.8px; text-transform:uppercase;">PUMP WATCHDOG</small>
+        <strong style="display:block; font-size:18px; color:var(--ink); margin-top:6px;">15 min Max Auto-OFF</strong>
+        <span class="badge badge-green" style="margin-top:8px;">Rain Interlock Enabled</span>
+      </article>
+    </div>
+
+    <!-- Pinout Mapping Table -->
+    <article class="card panel" style="margin-bottom:16px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>ESP32 GPIO Pin Assignment &amp; Optional Expansion Sensors</h3>
+          <p>Wiring configuration matching iot/esp32/hillfarm_esp32_v2.ino</p>
+        </div>
+      </div>
+      <div class="tablewrap table-wrap">
+        <table class="pin-table">
+          <thead>
+            <tr>
+              <th>Sensor / Actuator</th>
+              <th>ESP32 GPIO Pin</th>
+              <th>Signal Type</th>
+              <th>Operating Range</th>
+              <th>Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Capacitive Soil Moisture v1.2</strong></td>
+              <td>GPIO 34 (ADC1_CH6)</td>
+              <td>Analog (0–3.3V)</td>
+              <td>1450 ADC (Wet) – 3200 ADC (Dry)</td>
+              <td><span class="badge badge-green">Core Sensor</span></td>
+            </tr>
+            <tr>
+              <td><strong>DHT11 / DHT22 Temp &amp; Humidity</strong></td>
+              <td>GPIO 4</td>
+              <td>Digital 1-Wire</td>
+              <td>-10°C to +60°C, 0–100% RH</td>
+              <td><span class="badge badge-green">Core Sensor</span></td>
+            </tr>
+            <tr>
+              <td><strong>0.96&quot; SSD1306 OLED Display</strong></td>
+              <td>GPIO 21 (SDA) / GPIO 22 (SCL)</td>
+              <td>I2C (0x3C)</td>
+              <td>128×64 Monochrome</td>
+              <td><span class="badge badge-green">Core Display</span></td>
+            </tr>
+            <tr>
+              <td><strong>Water Pump Relay Module</strong></td>
+              <td>GPIO 26</td>
+              <td>Digital Out (Active LOW)</td>
+              <td>/relay/on, /relay/off + 15m watchdog</td>
+              <td><span class="badge badge-blue">Actuator</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rain Sensor Module (Optional)</strong></td>
+              <td>GPIO 14</td>
+              <td>Digital Input (Active LOW)</td>
+              <td>Hardware Rain Interlock</td>
+              <td><span class="badge badge-gray">Optional Flag</span></td>
+            </tr>
+            <tr>
+              <td><strong>Analog Soil pH Probe (Optional)</strong></td>
+              <td>GPIO 35 (ADC1_CH7)</td>
+              <td>Analog (0–3.3V)</td>
+              <td>pH 3.0 – 9.5</td>
+              <td><span class="badge badge-gray">Optional Flag</span></td>
+            </tr>
+            <tr>
+              <td><strong>RS485 Soil NPK Sensor (Optional)</strong></td>
+              <td>GPIO 16 (RX) / GPIO 17 (TX)</td>
+              <td>Modbus RTU (MAX485)</td>
+              <td>N, P, K (mg/kg)</td>
+              <td><span class="badge badge-gray">Optional Flag</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Calibration Controls -->
+    <article class="card panel">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Sensor ADC Calibration &amp; Offsets</h3>
+          <p>Save calibration parameters to your browser profile for ADC-to-moisture mapping</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label" for="calibDry">Dry Air Value (ADC Units)</label>
+          <input type="number" id="calibDry" class="form-input" value="3200">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="calibWet">Saturated Water Value (ADC Units)</label>
+          <input type="number" id="calibWet" class="form-input" value="1450">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="calibTemp">Temperature Calibration Offset (°C)</label>
+          <input type="number" id="calibTemp" class="form-input" value="0.0" step="0.1">
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btnSaveCalibration">
+        💾 Save Calibration Offsets
+      </button>
+    </article>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       PAGE 13: SETTINGS, ACCOUNT AUTH & SYSTEM CONFIGURATION
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-settings">
+    <div class="page-intro intro">
+      <small>CONFIGURATION MODULE 13</small>
+      <h1>Settings &amp; Account Authentication</h1>
+      <p>Manage account authentication, appearance themes, FastAPI backend connection, server AI status, and backups.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <!-- Account Authentication Card -->
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>User Authentication</h3>
+            <p>PBKDF2-SHA256 hashed credentials &amp; token session</p>
+          </div>
+          <span class="badge badge-gray" id="authStatusBadge">Guest Session</span>
+        </div>
+
+        <div id="authUserPanel" style="display:none; padding:12px; background:var(--mint2); border-radius:10px; margin-top:10px;">
+          <div style="font-size:13px; font-weight:700;" id="authUserDisplay">Signed in</div>
+          <button class="btn btn-outline btn-xs" id="btnLogout" style="margin-top:8px;">Sign Out</button>
+        </div>
+
+        <div id="authFormsWrap" style="margin-top:10px;">
+          <div class="form-group">
+            <label class="form-label" for="authUsername">Username or Email</label>
+            <input type="text" id="authUsername" class="form-input" placeholder="farmer_coorg">
+          </div>
+          <div class="form-group" id="authEmailGroup" style="display:none;">
+            <label class="form-label" for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" class="form-input" placeholder="farmer@hillfarm.in">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="authPassword">Password</label>
+            <input type="password" id="authPassword" class="form-input" placeholder="Minimum 6 characters">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnLogin">🔑 Sign In</button>
+            <button class="btn btn-secondary btn-sm" id="btnToggleRegister">Create Account</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Appearance & UI Card -->
+      <article class="card panel">
+        <div class="card-head panelhead">
+          <div>
+            <h3>Display &amp; Appearance</h3>
+            <p>Theme mode and UI preferences</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line);">
+          <div>
+            <strong style="font-size:13px; color:var(--ink);">Dark Mode Theme</strong>
+            <p style="font-size:11px; color:var(--muted); margin-top:2px;">Switch between high-contrast dark and clean light themes</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="settingsThemeToggle">🌙 Dark Mode</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0;">
+          <div>
+            <strong style="font-size:13px; color:var(--ink);">Gemini AI Server Status</strong>
+            <p style="font-size:11px; color:var(--muted); margin-top:2px;">API keys are stored securely on the backend (.env) only</p>
+          </div>
+          <span class="badge badge-amber" id="geminiServerStatus">Checking...</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Backend REST API Configuration -->
+    <article class="card panel" style="margin-bottom:16px;">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Backend API Connection</h3>
+          <p>FastAPI + SQLAlchemy server endpoint and health monitoring</p>
+        </div>
+        <span class="badge badge-green" id="apiStatusBadge">Checking...</span>
+      </div>
+
+      <div class="form-group" style="margin-top:10px;">
+        <label class="form-label" for="settingsApiUrl">FastAPI Endpoint Address</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="settingsApiUrl" class="form-input" value="http://127.0.0.1:8000">
+          <button class="btn btn-primary" id="btnTestApi" style="white-space:nowrap;">🔌 Test Connection</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Data Management & Backups -->
+    <article class="card panel">
+      <div class="card-head panelhead">
+        <div>
+          <h3>Data Management &amp; System Backups</h3>
+          <p>Export JSON backups of local configurations and telemetry</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-secondary" id="btnExportBackup">💾 Export Full System Backup (JSON)</button>
+        <button class="btn btn-outline btn-danger" id="btnClearCache" style="margin-left:auto;">🗑 Reset All Local Storage</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Disease Leaf Camera Capture Modal -->
+  <div id="diseaseCamModal" class="modal-overlay slope-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="diseaseCamModalTitle">
+    <div class="modal-box slope-modal-card">
+      <div class="modal-head slope-modal-head">
+        <div>
+          <small>LEAF PATHOLOGY CAMERA</small>
+          <h2 id="diseaseCamModalTitle">Capture Plant Leaf Photo</h2>
+          <p>Point camera at leaf surface and capture snapshot for inspection.</p>
+        </div>
+        <button id="closeDiseaseCamModal" class="modal-close iconbtn" aria-label="Close leaf camera modal">✕</button>
+      </div>
+      <div class="modal-video-wrap slope-view-container">
+        <video id="diseaseCamVideo" class="modal-video" playsinline autoplay muted></video>
+        <canvas id="diseaseCamCanvas" class="modal-canvas" style="display:none;"></canvas>
+      </div>
+      <div class="modal-actions slope-modal-actions">
+        <button id="btnDiseaseCaptureSnap" class="btn btn-primary">📸 Capture Leaf Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════════════════════════════════════════ -->
+
+  <!-- Camera Slope Calculation Modal -->
+  <div id="slopeModal" class="modal-overlay slope-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="slopeModalTitle">
+    <div class="modal-box slope-modal-card">
+      <div class="modal-head slope-modal-head">
+        <div>
+          <small>OPTICAL &amp; INCLINOMETER TOOL</small>
+          <h2 id="slopeModalTitle">Camera Slope Inclinometer</h2>
+          <p>Measure hillside incline angle using your mobile or laptop camera.</p>
+        </div>
+        <button id="closeSlopeModal" class="modal-close iconbtn" aria-label="Close slope modal">✕</button>
+      </div>
+
+      <div class="modal-tabs slope-tab-bar">
+        <button id="btnPhoneMode" class="modal-tab tab-btn active">📱 Phone Inclinometer (Tilt Sensor)</button>
+        <button id="btnSightlineMode" class="modal-tab tab-btn">📐 2-Point Sightline (Tap on Screen)</button>
+      </div>
+
+      <div class="modal-video-wrap slope-view-container">
+        <video id="slopeVideo" class="modal-video" playsinline autoplay muted></video>
+        <canvas id="slopeCanvas" class="modal-canvas"></canvas>
+        <div class="slope-overlay slope-badge">
+          <strong id="liveSlopeVal">15.0°</strong>
+          <span id="liveSlopeCategory">Moderate Slope</span>
+        </div>
+      </div>
+
+      <div class="modal-instructions slope-instructions" id="slopeInstructions">
+        <strong>📱 Clinometer Guide:</strong> Sight your camera along the hill slope line or rest phone edge on the hillside. The device pitch sensor calculates the exact slope angle. Press <b>Lock Angle</b> when aligned.
+      </div>
+
+      <div class="modal-actions slope-modal-actions">
+        <button id="btnLockSlope" class="btn btn-secondary">🔒 Lock Angle</button>
+        <button id="btnResetSlopePoints" class="btn btn-secondary" style="display:none">🔄 Reset Points</button>
+        <button id="btnApplySlope" class="btn btn-primary">✓ Apply to Farm Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Soil Scanner Modal -->
+  <div id="soilCameraModal" class="modal-overlay slope-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="soilCameraModalTitle">
+    <div class="modal-box slope-modal-card">
+      <div class="modal-head slope-modal-head">
+        <div>
+          <small>SOIL SCANNER TOOL</small>
+          <h2 id="soilCameraModalTitle">Detect Soil Type with Camera</h2>
+          <p>Point camera at bare soil surface and capture to auto-detect soil type by optical color heuristic.</p>
+        </div>
+        <button id="closeSoilCameraModal" class="modal-close iconbtn" aria-label="Close soil camera modal">✕</button>
+      </div>
+
+      <div class="modal-video-wrap slope-view-container">
+        <video id="soilCameraVideo" class="modal-video" playsinline autoplay muted></video>
+        <canvas id="soilCameraCanvas" class="modal-canvas" style="display:none;"></canvas>
+        <div class="slope-overlay slope-badge" style="left:12px; right:auto;">
+          <strong style="font-size:14px;">📷 Live</strong>
+          <span>Soil Cam</span>
+        </div>
+      </div>
+
+      <div class="modal-instructions slope-instructions">
+        <strong>📷 Instructions:</strong> Point camera at an exposed patch of topsoil. Tap <b>Capture &amp; Analyze</b> to detect Red Laterite, Dark Clay, Sandy, or Loamy soil.
+      </div>
+
+      <div style="padding:12px 20px;">
+        <span id="soilDetectedBadge" class="season-badge" style="display:none;"></span>
+      </div>
+
+      <div class="modal-actions slope-modal-actions">
+        <button id="soilCaptureBtn" class="btn btn-secondary">📸 Capture &amp; Analyze</button>
+        <button id="soilApplyBtn" class="btn btn-primary" style="display:none;">✓ Apply Soil Type</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Farm Modal -->
+  <div id="farmModal" class="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="farmModalTitle">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <small style="font-size:9px; font-weight:800; color:var(--leaf); letter-spacing:1px; text-transform:uppercase;">NEW PLOT REGISTRATION</small>
+          <h2 id="farmModalTitle" style="font-size:18px; font-weight:800; margin-top:2px;">Register Highland Farm</h2>
+        </div>
+        <button id="btnCloseFarmModal" class="modal-close iconbtn" aria-label="Close farm modal">✕</button>
+      </div>
+
+      <div style="padding:20px;">
+        <div class="form-group">
+          <label class="form-label" for="farmNameInput">Farm / Plot Name</label>
+          <input type="text" id="farmNameInput" class="form-input" placeholder="e.g. Upper Terrace Block C">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="farmLocInput">Location / District</label>
+          <input type="text" id="farmLocInput" class="form-input" placeholder="e.g. Coorg, Nilgiris, Shimla">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="farmAreaInput">Area (Hectares)</label>
+            <input type="number" id="farmAreaInput" class="form-input" value="3.5" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="farmSlopeInput">Avg Slope Angle (°)</label>
+            <input type="number" id="farmSlopeInput" class="form-input" value="18" min="0" max="60">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="farmSoilSelect">Soil Classification</label>
+          <select id="farmSoilSelect" class="form-select">
+            <option value="Loamy" selected>Loamy (High Organic Matter)</option>
+            <option value="Red Laterite">Red Laterite (Acidic)</option>
+            <option value="Volcanic Loam">Volcanic Loam</option>
+            <option value="Clay-rich">Clay-rich</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="farmCropInput">Primary Crops</label>
+          <input type="text" id="farmCropInput" class="form-input" placeholder="e.g. Orthodox Tea, Arabica Coffee">
+        </div>
+      </div>
+
+      <div class="modal-actions" style="background:var(--paper); border-top:1px solid var(--line);">
+        <button class="btn btn-primary" id="btnSaveFarm">Save &amp; Activate Plot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div>HillFarm Smart · Precision Hillside Agriculture <span>v2.0 Production Release</span></div>
+    <div>Active Mode: <span>Live Telemetry + AI Decision Engine</span></div>
+  </footer>
+</main>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- JAVASCRIPT LIBRARIES & SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+<script src="app_new.js"></script>
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+</script>
+</body>
+</html>

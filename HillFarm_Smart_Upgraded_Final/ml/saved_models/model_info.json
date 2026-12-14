@@ -1,0 +1,91 @@
+{
+  "model_name": "Random Forest",
+  "training_date": "2026-11-28",
+  "dataset_size": 800,
+  "num_classes": 10,
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall",
+    "slope_angle",
+    "soil_type"
+  ],
+  "crops": [
+    "apple",
+    "beans",
+    "cardamom",
+    "coffee",
+    "ginger",
+    "millet",
+    "pepper",
+    "potato",
+    "tea",
+    "turmeric"
+  ],
+  "best_model": {
+    "name": "Random Forest",
+    "accuracy": 0.9938,
+    "precision": 0.9941,
+    "recall": 0.9938,
+    "f1_score": 0.9937,
+    "cv_mean": 0.99,
+    "cv_std": 0.0085,
+    "train_accuracy": 1.0
+  },
+  "model_comparison": [
+    {
+      "name": "Random Forest",
+      "test_accuracy": 0.9938,
+      "train_accuracy": 1.0,
+      "cv_mean": 0.99
+    },
+    {
+      "name": "Decision Tree",
+      "test_accuracy": 0.9875,
+      "train_accuracy": 0.9984,
+      "cv_mean": 0.9812
+    },
+    {
+      "name": "Gradient Boosting",
+      "test_accuracy": 0.9875,
+      "train_accuracy": 1.0,
+      "cv_mean": 0.9812
+    }
+  ],
+  "feature_importance": {
+    "N": 0.142,
+    "P": 0.0605,
+    "K": 0.123,
+    "temperature": 0.0524,
+    "humidity": 0.0398,
+    "ph": 0.0265,
+    "rainfall": 0.1552,
+    "slope_angle": 0.0291,
+    "soil_type": 0.3714
+  },
+  "soil_classes": [
+    "Clay Loam",
+    "Forest Loam",
+    "Laterite",
+    "Loamy",
+    "Loamy Acidic",
+    "Sandy",
+    "Sandy Loam"
+  ],
+  "crop_classes": [
+    "apple",
+    "beans",
+    "cardamom",
+    "coffee",
+    "ginger",
+    "millet",
+    "pepper",
+    "potato",
+    "tea",
+    "turmeric"
+  ]
+}
